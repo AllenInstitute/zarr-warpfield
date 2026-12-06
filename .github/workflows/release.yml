@@ -32,7 +32,7 @@ jobs:
           fetch-depth: 0
           # RELEASE_TOKEN (PAT / app token) is needed if main is branch-protected
           token: ${{ secrets.RELEASE_TOKEN || github.token }}
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v7
       - uses: dtolnay/rust-toolchain@stable
       - uses: actions/setup-node@v7
         with: { node-version: "22.18" }
@@ -66,7 +66,7 @@ jobs:
     permissions:
       id-token: write # trusted publishing
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: "{wheels-warpsz-rs-*,dist-python}"
           path: dist
@@ -82,7 +82,7 @@ jobs:
       contents: read
       id-token: write # provenance
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with: { name: npm-tarball, path: npm }
       - uses: actions/setup-node@v7
         with:
@@ -98,7 +98,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: "{wheels-warpsz-rs-*,dist-python,npm-tarball,warpsz-jar}"
           path: assets

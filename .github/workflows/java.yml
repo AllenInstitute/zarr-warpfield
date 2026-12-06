@@ -46,7 +46,7 @@ jobs:
         run: |
           mkdir -p "java/native/io/github/alleninstitute/warpsz/native/${{ matrix.platform }}"
           cp "rust/target/release/${{ matrix.lib }}" "java/native/io/github/alleninstitute/warpsz/native/${{ matrix.platform }}/"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: native-${{ matrix.platform }}
           path: java/native/
@@ -60,7 +60,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: native-*
           path: java/native/
@@ -79,7 +79,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: native-*
           path: java/native/
@@ -90,7 +90,7 @@ jobs:
           java-version: "21"
       - working-directory: java
         run: mvn -B package -DskipTests
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: warpsz-jar
           path: java/target/warpsz-*.jar
